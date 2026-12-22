@@ -21,13 +21,32 @@
 \paragraph*{Attribution.} This chapter is based on \emph{Verifying Peephole
 Rewriting in SSA Compiler IRs}~\citep{leanmlir}, published at ITP 2024, joint
 work with Alex Keizer, Chris Hughes, Andrés Goens, and Tobias Grosser.
-\emph{My contributions:} I designed the overall framework and implemented its
-dialects. I completed the peephole-rewriting correctness proof, whose initial
+I led the design and implementation of the framework, which was a
+collaborative implementation in which all co-authors contributed significantly.
+
+I completed the peephole-rewriting correctness proof, whose initial
 version was given by Chris Hughes, and generalized it to the full framework,
-covering regions and generic operations, and proved the global rewrites (dead-code
-and common-subexpression elimination). Andrés Goens helped mechanize the semantics
-of fully homomorphic encryption, and Alex Keizer helped generalize the pure
-semantics to impure side effects.
+covering regions and generic operations. I proved the global rewrites (dead-code
+and common-subexpression elimination).
+
+Andrés Goens helped mechanize the semantics of fully homomorphic encryption. He
+also worked on exhaustive testing of the LLVM semantics, and helped overall with
+the framework.
+
+Alex Keizer and I generalized the pure semantics to impure side effects.
+He generalized the rest of the framework accordingly, including generalizing the
+peephole rewriter (and its proof) to being able to rewrite pure optimizations in
+the context of impure programs.
+He also implemented clean tactics for reducing the LLVM semantics to Bitvector
+statements, in particular by adding the ability for width-metavariables to
+define width-generic optimizations.
+He also refined the EDSL elaborator, such that the elaboration happened in
+meta-code, which led to a more sustainable design.
+Finally, he continued developing the lean-mlir framework, with support for
+RiscV, CIRCT, and other dialects for ISA-level verification.
+Tobias proved bitvector lemmas, kept the repo up-to-date with the latest Lean
+nightly, and provided the overall vision of choosing SSA based peephole
+rewriting as the correct level of abstraction to work on.
 
 
 \section{Overview}
