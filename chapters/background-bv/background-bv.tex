@@ -1,12 +1,17 @@
-\chapter{Deciding Bitvector Formulas by Bitblasting}
+\chapter{Background: Deciding Bitvector Formulas by Bitblasting}
 \label{ch:background-bv}
 \epigraph{The computer is not a cheat, but an instrument of exploration.}{Kenneth Appel and Wolfgang Haken, on the Four Color Theorem}
 
-\paragraph*{Attribution.} Parts of this chapter, in particular the account of
+\paragraph*{Attribution.} This chapter is background, and \bvdecide{} is not
+a contribution of this thesis. Parts of this chapter, in particular the account of
 Lean's bitvector library and the \bvdecide{} tactic, are based on
 \emph{Interactive Bitvector Reasoning using Verified
 Bit-Blasting}~\citep{leanbv} (OOPSLA 2025), joint work led by Henrik Böving on
-which I am a second author. The decision procedures and the
+which I am a second author. Henrik Böving built \bvdecide{}, under the
+supervision of Leonardo de Moura and Kim Morrison, and Josh Clune wrote the
+verified LRAT checker. I built the bitblasting theory for multiplication,
+division, shifts, and related operations, as well as many of the lemmas used
+by the bitvector rewriter. The decision procedures and the
 floating-point bitblaster developed in the chapters that follow are all built
 on top of the foundations of fixed-width bitblasting (\cref{ch:mono-width,ch:multi-width,ch:floating-point}).
 
