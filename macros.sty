@@ -2,12 +2,12 @@
 \ProvidesPackage{macros}[2026/07/15 Thesis-wide macros hoisted from the papers]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Draft-note toggle. Draft build (thesis.tex) shows \sid/\grosser annotations;
-%% the submission build (thesis-submission.tex) predefines \thesissubmission,
-%% which disables them. See thesis-submission.tex.
+%% Draft-note toggle. Camera-ready by default: \sid/\grosser annotations are
+%% hidden in every build. To show them again, predefine \thesisdraft before
+%% loading the thesis (e.g. `\def\thesisdraft{}\input{thesis}`).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newif\ifdraftnotes
-\ifdefined\thesissubmission\draftnotesfalse\else\draftnotestrue\fi
+\ifdefined\thesisdraft\draftnotestrue\else\draftnotesfalse\fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Colour scheme: print-friendly and colorblind-safe for up to four colours.
