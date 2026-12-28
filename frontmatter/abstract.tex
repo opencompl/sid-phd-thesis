@@ -3,7 +3,7 @@
 \lettrine{A}n optimizing compiler must preserve the semantics of the source program in the generated target program,
 and moreover, must do so while optimizing the target program to run as efficiently as possible.
 This makes implementing production-grade compilers complex, and proving them correct even more so.
-For example consider the LLVM compiler framework. Its peephole optimizer,
+For example, consider the LLVM compiler framework. Its peephole optimizer,
 which scans for a small window of instructions and replaces them with a more efficient equivalent sequence of instructions, is conceptually a simple find-and-replace.
 However, in terms of the actual implementation, the peephole rewrite is enormous, and is about 10\% of the entire LLVM codebase.
 Moreover, proving this correct requires one to prove the correctness of each individual rewrite, of which there are thousands,

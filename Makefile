@@ -13,14 +13,9 @@ both: all submission
 watch: .latexminted_config
 	latexmk -pvc thesis.tex
 
-# Zip everything: both PDFs, plus all non-ignored files in the working tree
-# (including uncommitted changes) and the tracked files of the submodules.
-# Build artifacts and git history are left out.
-zip: both
-	rm -f thesis.zip
-	{ git ls-files --recurse-submodules; \
-	  git ls-files --others --exclude-standard; \
-	  echo thesis.pdf; echo thesis-submission.pdf; } | zip -q -y thesis.zip -@
+# Zip all files, including thesis-submission.pdf, into thesis.zip.
+zip: .latexminted_config
+	bash ./tools/zip-all.sh
 
 # Generate the SHA hashes of the custom lexers for minted.
 # NOTE: any new lexer added under tools/lexers/ must be listed as a dependency
